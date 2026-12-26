@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<link rel="stylesheet" href={{ url_for("static", filename="style.css") }} />
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>NEON калькулятор КАЗИНО 777</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css')}}">
+</head>
+<body>
+    <main class="app">
+    <h1 class="neon-title">NEON калькулятор КАЗИНО 777</h1>
+
+    <h2>Калькулятор опыта Brawl Stars</h2>
+ 
+    <form method="POST">
+        <table border="1" cellpadding="10">
+            <tr>
+                <td>Текущее кол-во кубков:</td>
+                <td class="field">
+                    <input type="number" name="current_level"
+                        min="0" max="5000" required
+                        value="{{ current_level if current_level is not none else '' }}">
+                </td>
+            </tr>
+            <tr>
+                <td>Желаемое кол-во кубков:</td>
+                <td class="field">
+                    <input type="number" name="purpose"
+                        min="0" max="5000" required
+                        value="{{ target_level if target_level is not none else '' }}">
+                </td>
+            </tr>
+            <tr>
+                <td colspan="2">
+                    <input type="submit" 
+                            class="start-button"
+                            value="БЫСТРЕЕ">
+                </td>
+            </tr>
+        </table>
+    </form>
+
+    <span class="loader"></span>
+ 
+    {% if error %}
+        <h3>{{ error }}</h3>
+    {% endif %}
+ 
+    {% if result is not none %}
+    <section class="jackpot"></section>
+        <h1 class="jackpot-table">JACKPOT</h1>
+        <p>Текущее кол-во кубков: {{ current_level }}</p>
+        <p>Цель: {{ purpose }} кубков</p>
+        <h2>Сколько каток надо сыграть: {{ win }}</h2>
+        <p>Можно выиграть {{ result }} кубков</p>
+        <p>Можно проиграть {{ lose }} кубков</з>
+    {% endif %}
+    </main>
+</body>
+</html>
